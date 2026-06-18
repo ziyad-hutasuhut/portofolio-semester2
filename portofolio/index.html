@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-teal-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
+                    MyPortfolio
+                </div>
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#work" class="nav-link">Work</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="md:hidden text-2xl text-gray-600" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 bg-white z-40 hidden" id="mobile-menu">
+        <div class="flex flex-col items-center justify-center h-full space-y-8 text-2xl">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#work" class="mobile-nav-link">Work</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="mb-8">
+                    <span class="inline-block px-4 py-2 bg-blue-100 text-blue-600 rounded-full text-sm font-medium">
+                        👋 Welcome to my portfolio
+                    </span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    Hi, I'm <span class="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">Alif ziyad hutasuhut</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                    Aspiring Frontend Developer learning to create modern web interfaces
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#work" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-teal-600 text-white rounded-lg font-medium hover:shadow-lg transition-all">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-600 hover:text-white transition-all">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">About Me</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 rounded-2xl transform rotate-3"></div>
+                    <img src="image/titpan.jpg" 
+                         alt="About Me" 
+                         class="relative rounded-2xl shadow-xl w-full">
+                </div>
+                
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold">Nice to meet you!</h3>
+                    <p class="text-3xl"><span class="text-teal-500">Junior programmer</span> <span class="text-slate-300">&</span> <span class="text-teal-500">Junior designer</span></p>
+                    <p class="text-gray-800 leading-relaxed">
+                     hai , saya alif ziyad hutasuhut dan saya lahir di tasikmalaya tahun 2010 | <br>dan sekarang saya duduk di bangku kelas 10 dan tepatnya di sekolah sma it hsi boarding school
+
+                    </p>
+                    <p class="text-gray-900 leading-relaxed">
+                       Sebagai Junior Programmer & Junior Designer, saya menikmati proses dari nulis kode sampai nyusun tampilan.
+                        Bagi saya, teknologi dan desain itu saling melengkapi buat menciptakan pengalaman digital yang solid..
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-6">
+                        <div class="flex items-center gap-3">
+                        </div>
+                        <div class="flex items-center gap-3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gradient-to-br from-blue-50 to-teal-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">My Skills</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="group relative bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-105 cursor-pointer">
+                    <!-- Background Glow -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-orange-400/10 to-red-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl"></div>
+                    
+                    <div class="relative text-center">
+                        <!-- Icon Container -->
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:rotate-12 group-hover:scale-110 shadow-lg group-hover:shadow-orange-500/50 group-hover:animate-bounce">
+                            <i class="fab fa-html5 text-4xl text-white"></i>
+                        </div>
+                        
+                        <!-- Skill Title -->
+                        <h3 class="text-xl font-bold mb-3 transition-colors duration-300 group-hover:text-orange-600">HTML5</h3>
+                        
+                        <!-- Skill Description -->
+                        <p class="text-gray-600 mb-4 transition-colors duration-300 group-hover:text-gray-800">
+                            Bahasa dasar buat menyusun struktur dan isi website, seperti teks, gambar, dan tombol.
+                        </p>
+                        
+                        <!-- Skill Tags -->
+                        <div class="flex flex-wrap justify-center gap-2 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                            <span class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-xs font-medium"><a href="https://en.wikipedia.org/wiki/HTML">read more</a></span>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="mt-6 opacity-0 transition-all duration-700 group-hover:opacity-100">
+                            <di class="flex justify-between text-xs text-gray-500 mb-1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-105 cursor-pointer">
+                    <!-- Background Glow -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-400/10 to-cyan-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl"></div>
+                    
+                    <div class="relative text-center">
+                        <!-- Icon Container -->
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:rotate-12 group-hover:scale-110 shadow-lg group-hover:shadow-blue-500/50 group-hover:animate-bounce">
+                            <i class="fab fa-css3-alt text-4xl text-white"></i>
+                        </div>
+                        
+                        <!-- Skill Title -->
+                        <h3 class="text-xl font-bold mb-3 transition-colors duration-300 group-hover:text-blue-600">CSS3</h3>
+                        
+                        <!-- Skill Description -->
+                        <p class="text-gray-600 mb-4 transition-colors duration-300 group-hover:text-gray-800">
+                            Digunakan untuk mengatur tampilan HTML, mulai dari warna, font, layout, sampai animasi.
+                        </p>
+                        
+                        <!-- Skill Tags -->
+                        <div class="flex flex-wrap justify-center gap-2 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-600 rounded-full text-xs font-medium"><a href="https://id.wikipedia.org/wiki/CSS"></a>read more</span>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="mt-6 opacity-0 transition-all duration-700 group-hover:opacity-100">
+                            <div class="flex justify-between text-xs text-gray-500 mb-1">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-105 cursor-pointer">
+                    <!-- Background Glow -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-400/10 to-teal-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl"></div>
+                    
+                    <div class="relative text-center">
+                        <!-- Icon Container -->
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-cyan-400 to-teal-500 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:rotate-12 group-hover:scale-110 shadow-lg group-hover:shadow-teal-500/50 group-hover:animate-bounce">
+                            <i class="fas fa-wind text-4xl text-white"></i>
+                        </div>
+                        
+                        <!-- Skill Title -->
+                        <h3 class="text-xl font-bold mb-3 transition-colors duration-300 group-hover:text-teal-600">Tailwind CSS</h3>
+                        
+                        <!-- Skill Description -->
+                        <p class="text-gray-600 mb-4 transition-colors duration-300 group-hover:text-gray-800">
+                            Framework CSS yang pakai class siap pakai langsung di HTML, jadi styling lebih cepat dan rapi.
+                        </p>
+                        
+                        <!-- Skill Tags -->
+                        <div class="flex flex-wrap justify-center gap-2 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"><a href="https://en.wikipedia.org/wiki/Tailwind_CSS">read more</a></span>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="mt-6 opacity-0 transition-all duration-700 group-hover:opacity-100">
+                            <div class="flex justify-between text-xs text-gray-500 mb-1">
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">My Projects</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/rumah canva 1.jpg" 
+                             alt="Project 1" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2"> kisah orangtua</h3>
+                        <p class="text-gray-600 mb-4">Menceritakan kisah orangtua</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-amber-600 rounded-full text-sm">
+                                <a href="https://youtu.be/6cmK0zkZCHs?si=9qRWYEHuFg0qu0AK">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/poster hiwar 1.jpg" 
+                             alt="Project 2" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">percakapan</h3>
+                        <p class="text-gray-600 mb-4">Berbicara tentang liburan ketika di rumah</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-red-700 rounded-full text-sm">
+                                <a href="https://youtu.be/wXKahA6MQ-0?si=hvTYjCiI7UkLgaho">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/sya rah hadits 1.jpg" 
+                             alt="Project 3" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">syarah hadits</h3>
+                        <p class="text-gray-600 mb-4">mensyarah hadits tentang adab ketika makan</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-black-800 rounded-full text-sm">
+                                <a href="https://youtube.com/shorts/nKHrlHYaAjY?si=IAk5bAPWjfEuHkmz">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/tasmi poster 1.jpg" 
+                             alt="Project 4" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">tasmi juz 30</h3>
+                        <p class="text-gray-600 mb-4">Ujian juz 30 sekali duduk</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-blue-800 rounded-full text-sm">
+                                <a href="https://youtu.be/nf6kZpJK1tU?si=rtldFBhmr4-egBsL">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/poster ujian tahajji.jpg" 
+                             alt="Project 5" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">tahajji Al-quran</h3>
+                        <p class="text-gray-600 mb-4">ujian tahajji Al-quran</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-orange-500 rounded-full text-sm">
+                                <a href="https://youtu.be/VAavCP_b7OM?si=l7sEdcGyrtHnw-MP">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/poster tahjji canva.jpg" 
+                             alt="Project 6" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Poster</h3>
+                        <p class="text-gray-600 mb-4"> Poster Qaidah samiriyyah</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-emerald-700 rounded-full text-sm">
+                                <a href="poster.html">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/poster projek it.jpg" 
+                             alt="Project 6" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">project web</h3>
+                        <p class="text-gray-600 mb-4">web slicing Amanda-Brownies</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-emerald-700 rounded-full text-sm">
+                                <a href="">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                                <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="image/poster piton.jpg" 
+                             alt="Project 6" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">python</h3>
+                        <p class="text-gray-600 mb-4">project API</p>
+                        <div class="flex gap-2">
+
+                            <div class="px-3 py-1 bg-slate-100 text-emerald-700 rounded-full text-sm">
+                                <a href="">see</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-blue-50 to-teal-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">Let's Connect</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl shadow-xl p-12">
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <a href="https://youtube.com" target="_blank" class="social-card group">
+                            <div class="text-center p-6 rounded-2xl bg-gray-50 hover:bg-red-50 transition-all">
+                                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-red-500 to-pink-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-youtube text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-bold mb-1">YouTube</h3>
+                                <p class="text-sm text-gray-500">Watch my tutorials</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://instagram.com" target="_blank" class="social-card group">
+                            <div class="text-center p-6 rounded-2xl bg-gray-50 hover:bg-pink-50 transition-all">
+                                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-instagram text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-bold mb-1">Instagram</h3>
+                                <p class="text-sm text-gray-500">Follow my journey</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://wa.me/628123456789" target="_blank" class="social-card group">
+                            <div class="text-center p-6 rounded-2xl bg-gray-50 hover:bg-green-50 transition-all">
+                                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-whatsapp text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-bold mb-1">WhatsApp</h3>
+                                <p class="text-sm text-gray-500">Chat with me</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 text-center">
+                        <div class="inline-flex items-center gap-3 px-6 py-3 bg-blue-50 rounded-full">
+                            <i class="fas fa-envelope text-blue-600"></i>
+                            <span class="text-gray-700">alifziyadhutasuhut25@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-gradient-to-r from-slate-900 via-blue-900 to-teal-900 text-white">
+        <!-- Decorative Wave -->
+        <div class="absolute top-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" fill-opacity="0.1"/>
+            </svg>
+        </div>
+        
+        <div class="container mx-auto px-6 py-16 relative">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">
+                        Alif ziyad hutasuhut
+                    </h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-blue-400">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#skills" class="text-gray-300 hover:text-white transition-colors">Skills</a></li>
+                        <li><a href="#work" class="text-gray-300 hover:text-white transition-colors">Work</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-blue-400">Get In Touch</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span class="text-gray-300">alifziyadhutasuhut25@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-blue-400"></i>
+                            <span class="text-gray-300">+62 877-8638-2616</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span class="text-gray-300">Cirebon, Indonesia</span>
+                        </li>
+                    </ul>
+                </div>
+                     <p class="text-gray-400 text-sm  align-items-center">
+                        © 2025 Alif ziyad hutasuhut. All rights reserved.
+                    </p>
+            </div>
+            
+        </div>
+    </footer>
+</body>
+</html>

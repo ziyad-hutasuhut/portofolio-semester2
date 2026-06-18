@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumpulan video bahasa arab - alif ziyad hutasuhut</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #000;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Header */
+        .header-title {
+            color: #000;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .header-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #000;
+        }
+        
+        /* Video Card Styles - Hover effects removed */
+        .video-card {
+            position: relative;
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+        
+        /* Video Thumbnail - Hover effects removed */
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        
+        .video-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        
+        /* Play Button - Always visible, no hover animation */
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            pointer-events: none; /* Prevents play button from blocking click events */
+        }
+        
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 25px solid #000;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 8px;
+        }
+        
+        /* Video Info */
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .video-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Badges */
+        .video-badge {
+            position: absolute;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #000;
+            pointer-events: none; /* Prevents badges from blocking click events */
+        }
+        
+        .duration-badge {
+            bottom: 15px;
+            right: 15px;
+        }
+        
+        .quality-badge {
+            top: 15px;
+            left: 15px;
+            background: #e0e0e0;
+        }
+        
+        /* Loading Animation */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 25%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.05) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.320, 1) forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Filter Pills */
+        .filter-pill {
+            padding: 8px 20px;
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-pill:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .filter-pill.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+        
+        /* Video Modal - LIGHT THEME */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+        
+        .video-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: #fff;
+            width: 95%;
+            max-width: 1400px;
+            border-radius: 16px;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        /* YouTube Player Container */
+        .video-player-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .youtube-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 0, 0, 0.3);
+            border-top: 4px solid rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .loading-spinner::after {
+            content: "";
+            display: block;
+            width: 25px;
+            height: 25px;
+            border: 3px solid transparent;
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+        
+        .retry-btn {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .retry-btn:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Video Info Panel */
+        .video-info-panel {
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.05);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-info-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .video-info-description {
+            color: rgba(0, 0, 0, 0.7);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 18px;
+            max-width: 100%;
+        }
+        
+        .video-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 12px 24px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 30px;
+            color: black;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            background: rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .action-btn.primary {
+            background: #000;
+            color: #fff;
+        }
+        
+        .action-btn.primary:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        /* Close Modal Button */
+        .close-modal-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: black;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .close-modal-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: rotate(90deg);
+        }
+        
+        .close-modal-btn i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Footer - LIGHT THEME */
+        .footer {
+            background: rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 40px 0 20px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.2), transparent);
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(0, 0, 0, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #000;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: rgba(0, 0, 0, 0.2);
+            color: black;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: rgba(0, 0, 0, 0.5);
+            font-size: 14px;
+        }
+        
+        /* Portfolio Link Button */
+        .portfolio-link {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #000;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .portfolio-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Extra spacing for scroll freedom */
+        .spacer {
+            height: 100px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="relative z-10 py-16 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class=" text-5xl md:text-6xl font-black mb-4">
+                VIDEO BAHASA ARAB
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                ---| kumpulan video SKL bahasa arab |---
+            </p>
+        </div>
+    </header>
+    
+    <!-- Video Grid -->
+    <main class="relative z-10 px-6 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="videoGrid">
+                <!-- Video Card 1 -->
+                <div class="video-card fade-in" data-category="commercial" data-video-id="1" style="animation-delay: 0.1s;">
+                    <div class="video-thumbnail">
+                        <img src="image/rumah canva 1.jpg" alt="Video">
+                        <div class="play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                        <div class="video-badge duration-badge">3:38</div>
+                        <div class="video-badge quality-badge">1080p</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Video menceritakan orang</h3>
+                        <div class="video-meta">
+                            <span class="meta-item">
+                                <i class="fas fa-eye"></i>
+                                29
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-heart"></i>
+                                3
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                4w ago
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Card 2 -->
+                <div class="video-card fade-in" data-category="music" data-video-id="2" style="animation-delay: 0.2s;">
+                    <div class="video-thumbnail">
+                        <img src="image/poster hiwar 1.jpg" alt="Video">
+                        <div class="play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                        <div class="video-badge duration-badge">3:02</div>
+                        <div class="video-badge quality-badge">720p</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Video percapakan bahasa arab</h3>
+                        <div class="video-meta">
+                            <span class="meta-item">
+                                <i class="fas fa-eye"></i>
+                                18
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-heart"></i>
+                                2
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                4w ago
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Card 3 -->
+                <div class="video-card fade-in" data-category="documentary" data-video-id="3" style="animation-delay: 0.3s;">
+                    <div class="video-thumbnail">
+                        <img src="image/sya rah hadits 1.jpg" alt="Video">
+                        <div class="play-overlay">
+                            <div class="play-icon"></div>
+                        </div>
+                        <div class="video-badge duration-badge">2:04</div>
+                        <div class="video-badge quality-badge">2k</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Video mensyarah hadits</h3>
+                        <div class="video-meta">
+                            <span class="meta-item">
+                                <i class="fas fa-eye"></i>
+                                32
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-heart"></i>
+                                3
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                4w ago
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Extra spacer for scroll freedom -->
+    <div class="spacer"></div>
+
+            
+            <div class="copyright">
+                <p>&copy; 2025 Alif ziyad hutasuhut. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Extra spacer at bottom for scroll freedom -->
+    <div class="spacer"></div>
+    
+    <!-- Portfolio Link Button -->  
+    <a href="index.html" class="portfolio-link">
+        <i class="fas fa-briefcase"></i>
+        <span>kembali ke portofolio</span>
+    </a>
+    
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="video-player-container">
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner"></div>
+                
+                <!-- YouTube Player -->
+                <iframe 
+                    class="youtube-player" 
+                    id="youtubePlayer"
+                    src=""
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <div class="video-info-panel">
+                <div class="error-message" id="errorMessage">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <span id="errorText">Gagal memuat video. Silakan coba lagi.</span>
+                    <div class="mt-4">
+                        <button class="retry-btn" id="retryBtn">
+                            <i class="fas fa-redo mr-2"></i>
+                            Coba Lagi
+                        </button>
+                    </div>
+                </div>
+                
+                <h2 class="video-info-title" id="videoTitle">Video Title</h2>
+                <p class="video-info-description" id="videoDescription">
+                    This is a creative video project showcasing innovative visual storytelling techniques and cinematic excellence. 
+                    The project explores the intersection of technology and art, creating a unique visual experience that challenges 
+                    conventional boundaries.
+                </p>
+                <div class="video-actions">
+                    <button class="action-btn primary" id="likeBtn">
+                        <i class="fas fa-heart"></i> Like
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // YouTube Video Data - GANTI DENGAN VIDEO ANDA
+        const videoData = {
+            1: {
+                title: "Video menceritakan orang tua",
+                description: "Menceritakan kisah orang tua dalam sehari menggunakan bahasa arab.",
+                youtubeId: "6cmK0zkZCHs"  // ← GANTI DENGAN ID YOUTUBE ANDA
+            },
+            2: {
+                title: "Video percakapan", 
+                description: "berbicara ketika nanti liburan dirumah menggunakan bahasa arab.",
+                youtubeId: "wXKahA6MQ-0"  // ← GANTI DENGAN ID YOUTUBE ANDA
+            },
+            3: {
+                title: "Video mensyarah hadits",
+                description: "mensyarah hadits tentang adab makan.",
+                youtubeId: "nKHrlHYaAjY",  // Shorts ID (format berbeda)
+                videoType: "shorts" 
+            },
+        };
+        
+        // Fallback video jika YouTube gagal
+        const fallbackVideo = {
+            title: "Video Tidak Tersedia",
+            description: "Maaf, video yang Anda pilih sedang tidak tersedia. Silakan pilih video lainnya.",
+            youtubeId: "dQw4w9WgXcQ"  // Video fallback
+        };
+        
+        // Video Modal and Player
+        const modal = document.getElementById('videoModal');
+        const youtubePlayer = document.getElementById('youtubePlayer');
+        const videoTitle = document.getElementById('videoTitle');
+        const videoDescription = document.getElementById('videoDescription');
+        const closeModalBtn = document.getElementById('closeModal');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const retryBtn = document.getElementById('retryBtn');
+        
+        // Function to load YouTube video
+        function loadYouTubeVideo(videoId, video) {
+            const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&showinfo=0&modestbranding=1`;
+            
+            console.log(`Loading video: ${embedUrl}`);
+            
+            // Set iframe src
+            youtubePlayer.src = embedUrl;
+            
+            // Show loading
+            loadingSpinner.style.display = 'flex';
+            errorMessage.style.display = 'none';
+            
+            // Set timeout untuk mendeteksi error
+            const timeout = setTimeout(() => {
+                if (youtubePlayer.src && youtubePlayer.src !== '') {
+                    // Video berhasil dimuat
+                    loadingSpinner.style.display = 'none';
+                    console.log('Video loaded successfully');
+                } else {
+                    // Video gagal dimuat
+                    showVideoError(video);
+                }
+            }, 3000);
+            
+            // Event listeners untuk detect video load
+            youtubePlayer.addEventListener('load', function() {
+                clearTimeout(timeout);
+                loadingSpinner.style.display = 'none';
+                console.log('Video loaded successfully');
+            });
+            
+            youtubePlayer.addEventListener('error', function() {
+                clearTimeout(timeout);
+                showVideoError(video);
+            });
+        }
+        
+        // Function to show video error
+        function showVideoError(video) {
+            loadingSpinner.style.display = 'none';
+            errorMessage.style.display = 'block';
+            errorText.textContent = `Gagal memuat video "${video.title}". Silakan coba lagi atau pilih video lainnya.`;
+            
+            // Update video info dengan fallback
+            videoTitle.textContent = fallbackVideo.title;
+            videoDescription.textContent = fallbackVideo.description;
+        }
+        
+        // Open video modal
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const videoId = card.dataset.videoId;
+                const video = videoData[videoId] || fallbackVideo;
+                
+                if (video) {
+                    videoTitle.textContent = video.title;
+                    videoDescription.textContent = video.description;
+                    
+                    // Show modal
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Reset error state
+                    errorMessage.style.display = 'none';
+                    
+                    // Load YouTube video
+                    loadYouTubeVideo(video.youtubeId, video);
+                }
+            });
+        });
+        
+        // Close modal
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Stop video
+            if (youtubePlayer) {
+                youtubePlayer.src = '';
+            }
+            
+            // Hide loading
+            loadingSpinner.style.display = 'none';
+        }
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Retry button
+        retryBtn.addEventListener('click', () => {
+            const activeCard = document.querySelector('.video-card.clicked');
+            if (activeCard) {
+                const videoId = activeCard.dataset.videoId;
+                const video = videoData[videoId] || fallbackVideo;
+                
+                if (video) {
+                    videoTitle.textContent = video.title;
+                    videoDescription.textContent = video.description;
+                    
+                    // Reset error state
+                    errorMessage.style.display = 'none';
+                    
+                    // Load YouTube video lagi
+                    loadYouTubeVideo(video.youtubeId, video);
+                }
+            }
+        });
+        
+        // Action buttons
+        document.getElementById('likeBtn').addEventListener('click', function() {
+            this.classList.toggle('primary');
+            const icon = this.querySelector('i');
+            if (this.classList.contains('primary')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+            }
+        });
+        
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            const activeCard = document.querySelector('.video-card.clicked');
+            if (activeCard) {
+                const videoId = activeCard.dataset.videoId;
+                const video = videoData[videoId] || fallbackVideo;
+                if (navigator.share) {
+                    navigator.share({
+                        title: video.title,
+                        text: video.description,
+                        url: `https://youtube.com/watch?v=${video.youtubeId}`
+                    });
+                } else {
+                    // Fallback - copy to clipboard
+                    navigator.clipboard.writeText(`https://youtube.com/watch?v=${video.youtubeId}`);
+                    alert('Link copied to clipboard!');
+                }
+            }
+        });
+        
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            alert('Download feature coming soon!');
+        });
+        
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            this.classList.toggle('primary');
+            const icon = this.querySelector('i');
+            if (this.classList.contains('primary')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+            }
+        });
+        
+        document.getElementById('moreBtn').addEventListener('click', () => {
+            alert('More information coming soon!');
+        });
+        
+        // Load more functionality
+        const loadMoreBtn = document.getElementById('loadMore');
+        let loadingVideos = false;
+        
+        loadMoreBtn.addEventListener('click', () => {
+            if (loadingVideos) return;
+            loadingVideos = true;
+            
+            loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Loading...';
+            loadMoreBtn.disabled = true;
+            
+            // Simulate loading
+            setTimeout(() => {
+                // Add skeleton loaders
+                const grid = document.getElementById('videoGrid');
+                for (let i = 0; i < 4; i++) {
+                    const skeleton = document.createElement('div');
+                    skeleton.className = 'video-card skeleton';
+                    skeleton.innerHTML = `
+                        <div class="video-thumbnail skeleton"></div>
+                        <div class="video-info">
+                            <div class="skeleton h-5 w-full rounded mb-2"></div>
+                            <div class="skeleton h-4 w-2/3 rounded"></div>
+                        </div>
+                    `;
+                    grid.appendChild(skeleton);
+                }
+                
+                // Replace skeletons with actual content
+                setTimeout(() => {
+                    document.querySelectorAll('.skeleton').forEach(skel => skel.remove());
+                    loadMoreBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Projects Loaded';
+                    setTimeout(() => {
+                        loadMoreBtn.innerHTML = '<i class="fas fa-plus mr-2"></i> Load More Projects';
+                        loadMoreBtn.disabled = false;
+                        loadingVideos = false;
+                    }, 2000);
+                }, 1000);
+            }, 1500);
+        });
+        
+        // Handle escape key for modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

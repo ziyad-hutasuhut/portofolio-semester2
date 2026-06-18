@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kumpulan video 3 kitab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F7F5F0;
+      --surface:   #FFFFFF;
+      --gold:      #B8860B;
+      --gold-lt:   #D4A017;
+      --teal:      #1B4F55;
+      --teal-lt:   #2A7A83;
+      --text:      #1A1A1A;
+      --muted:     #6B7280;
+      --border:    #E5DFD3;
+      --radius:    14px;
+      --shadow:    0 2px 12px rgba(0,0,0,.08);
+      --shadow-hv: 0 8px 28px rgba(0,0,0,.14);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--teal);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% -20%, rgba(184,134,11,.35) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    header h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: rgba(255,255,255,.65);
+      max-width: 480px;
+      margin-inline: auto;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 36px 32px 20px;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+    .section-label span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Grid ── */
+    .cards-wrapper {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 0 24px 60px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .22s ease, box-shadow .22s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hv);
+    }
+    .card:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #ddd;
+    }
+    /* Placeholder gradient when no real image */
+    .card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #c5d8da 0%, #a8bfc2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-img-placeholder svg {
+      opacity: .4;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-category {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.35;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .card-arrow {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal-lt);
+      transition: gap .2s;
+    }
+    .card:hover .card-arrow { gap: 9px; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Mulazamah projecct</h2>
+  <p>Kumpulan tugas tugaas mulazamah barbasis video</p>
+</header>
+
+<div class="section-label">
+  <span>Kumpulan video kitab</span>
+</div>
+
+<div class="cards-wrapper">
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <a class="card" href="https://drive.google.com/drive/folders/1IErsdS7sQexutyUfnpwCKqBYnSE1XdKv?usp=drive_link" target="_blank" rel="noopener noreferrer">
+      <div class="card-img-placeholder">
+        <!-- Replace the div above with: <img class="card-img" src="foto1.jpg" alt="Adzan di Masjid"> -->
+        <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1B4F55" stroke-width="1.5">
+          <path d="M12 3v1m0 16v1M4.22 4.22l.707.707m12.728 12.728.707.707M3 12h1m16 0h1M4.927 19.073l.707-.707M18.364 5.636l.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Video kita Aqidatuna</div>
+        <p class="card-desc">Video setoran kitab Aqidatuna 3 marhalah.</p>
+        <span class="card-arrow">Lihat selengkapnya →</span>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a class="card" href="https://drive.google.com/drive/folders/1Ek9GdZeDB9pb6AyiwC0V2WvdFAi9xya9?usp=drive_link" target="_blank" rel="noopener noreferrer">
+      <div class="card-img-placeholder">
+        <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1B4F55" stroke-width="1.5">
+          <path d="M12 3v1m0 16v1M4.22 4.22l.707.707m12.728 12.728.707.707M3 12h1m16 0h1M4.927 19.073l.707-.707M18.364 5.636l.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Video kitab Fathul 'Ali</span>
+        <div class="card-title">Video setoran kitab Fathul 'Ali 3 marhalah.</div>
+        <p class="card-desc"></p>
+        <span class="card-arrow">Lihat selengkapnya →</span>
+      </div>
+    </a>
+
+    <!-- Card 3 -->
+    <a class="card" href="https://drive.google.com/drive/folders/1Lz-Aipv2QBqjZEVGvDBrdlrv3dQQFhT6?usp=drive_link" target="_blank" rel="noopener noreferrer">
+      <div class="card-img-placeholder">
+        <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1B4F55" stroke-width="1.5">
+          <path d="M12 3v1m0 16v1M4.22 4.22l.707.707m12.728 12.728.707.707M3 12h1m16 0h1M4.927 19.073l.707-.707M18.364 5.636l.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Video kitab Nabiyyuna</span>
+        <div class="card-title">Video setoran kitab Nabiyyuna 3 marhalah.</div>
+        <p class="card-desc"></p>
+        <span class="card-arrow">Lihat selengkapnya →</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Alif Ziyad Hutasuhut · Mulazamah project
+</footer>
+
+</body>
+</html>
